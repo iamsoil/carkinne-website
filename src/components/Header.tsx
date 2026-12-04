@@ -143,11 +143,11 @@ const Header = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center">
-            <h1 className="text-2xl font-bold">
+            <div className="text-2xl font-bold">
               <a href="/" className="text-foreground hover:text-accent transition-colors">
                 Car<span className="text-accent">Kinne</span>
               </a>
-            </h1>
+            </div>
           </div>
 
           {/* Desktop Navigation */}

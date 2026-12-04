@@ -37,7 +37,7 @@ if (!url || !key) {
 }
 
 try {
-  const res = await fetch(`${url}/rest/v1/cars?select=slug,updated_at&limit=1000`, {
+  const res = await fetch(`${url}/rest/v1/cars?select=slug,updated_at,brand,category,fuel_type&limit=1000`, {
     headers: { apikey: key, Authorization: `Bearer ${key}` }
   });
 
@@ -64,6 +64,27 @@ try {
   ];
 
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+
+  const slugify = (s) =>
+    String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
+  // Programmatic collection URLs: brand, budget band, body type, fuel type
+  const collectionUrls = new Set();
+  for (const c of cars) {
+    if (c.brand) collectionUrls.add(`/brand/${slugify(c.brand)}`);
+    if (c.fuel_type) collectionUrls.add(`/fuel/${slugify(c.fuel_type)}`);
+    if (c.category) collectionUrls.add(`/body/${slugify(c.category)}`);
+  }
+  for (const slug of [
+    'under-20-lakh', '20-30-lakh', '30-50-lakh',
+    '50-75-lakh', '75-lakh-1-crore', 'above-1-crore',
+  ]) {
+    collectionUrls.add(`/budget/${slug}`);
+  }
+
+  for (const cu of collectionUrls) {
+    xml += `  <url>\n    <loc>${BASE}${cu}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.6</priority>\n  </url>\n`;
+  }
 
   for (const s of staticUrls) {
     xml += `  <url>\n    <loc>${BASE}${s.loc}</loc>\n    <priority>${s.priority}</priority>\n    <changefreq>${s.changefreq}</changefreq>\n  </url>\n`;

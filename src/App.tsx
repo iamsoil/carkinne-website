@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import Index from "./pages/Index";
 import Cars from "./pages/Cars";
 import CarDetail from "./pages/CarDetail";
+import Collection from "./pages/Collection";
 import EmiCalculator from "./pages/EmiCalculator";
 import BudgetFinder from "./pages/BudgetFinder";
 import ElectricCars from "./pages/ElectricCars";
@@ -61,6 +62,10 @@ const App = () => (
                 <Route path="/" element={<Index />} />
                 <Route path="/cars" element={<Cars />} />
                 <Route path="/cars/:slug" element={<CarDetail />} />
+                <Route path="/brand/:param" element={<Collection mode="brand" />} />
+                <Route path="/budget/:param" element={<Collection mode="budget" />} />
+                <Route path="/body/:param" element={<Collection mode="body" />} />
+                <Route path="/fuel/:param" element={<Collection mode="fuel" />} />
                 <Route path="/emi-calculator" element={<EmiCalculator />} />
                 <Route path="/budget-finder" element={<BudgetFinder />} />
                 <Route path="/electric-cars" element={<ElectricCars />} />

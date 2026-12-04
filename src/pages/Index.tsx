@@ -168,7 +168,7 @@ const Index = () => {
     }}>
       <SEO
         title="Nepal's Smartest Car Buying Guide"
-        description="Compare car prices in Nepal, calculate monthly EMI, and explore 150+ car models and 50+ showrooms across Kathmandu and Nepal."
+        description="Compare car prices in Nepal, calculate monthly EMI, and explore 50+ car models and 50+ showrooms across Kathmandu and Nepal."
         canonicalPath="/"
       />
       <style>{`
@@ -302,7 +302,7 @@ const Index = () => {
             fontSize: '12px',
             margin: '12px 0 14px',
           }}>
-            150+ Cars · 50+ Showrooms · Updated Monthly
+            50+ Cars · 50+ Showrooms · Updated Monthly
           </div>
 
           {/* Quick filter pills */}
