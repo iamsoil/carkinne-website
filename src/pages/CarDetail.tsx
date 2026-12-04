@@ -873,6 +873,10 @@ const CarDetail = () => {
           marginTop: '6px'
         }}>
           Price updated: {formatDate(car.updated_at || new Date().toISOString())}
+          {' '}&middot;{' '}
+          <a href="/editorial-policy" style={{ color: '#e8531a', textDecoration: 'none' }}>
+            verified against distributor price lists
+          </a>
         </div>
       </div>
 

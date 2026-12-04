@@ -60,6 +60,7 @@ try {
     { loc: '/ev-charging', priority: '0.7', changefreq: 'weekly' },
     { loc: '/budget-finder', priority: '0.6', changefreq: 'monthly' },
     { loc: '/about', priority: '0.5', changefreq: 'monthly' },
+    { loc: '/editorial-policy', priority: '0.5', changefreq: 'monthly' },
     { loc: '/advertise', priority: '0.5', changefreq: 'monthly' },
   ];
 

@@ -27,6 +27,7 @@ import AdminShowrooms from "./pages/AdminShowrooms";
 import AdminOffers from "./pages/AdminOffers";
 import AdminAnnouncements from "./pages/AdminAnnouncements";
 import NotFound from "./pages/NotFound";
+import EditorialPolicy from "./pages/EditorialPolicy";
 import EvCars from "./pages/EvCars";
 import About from "./pages/About";
 import Advertise from "./pages/Advertise";
@@ -76,6 +77,7 @@ const App = () => (
                 <Route path="/blog/:slug" element={<BlogPost />} />
                 <Route path="/compare" element={<Compare />} />
                 <Route path="/about" element={<About />} />
+                <Route path="/editorial-policy" element={<EditorialPolicy />} />
                 <Route path="/advertise" element={<Advertise />} />
                 <Route path="/ev-charging" element={<EvCharging />} />
                 

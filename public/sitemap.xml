@@ -166,6 +166,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://www.carkinne.com/editorial-policy</loc>
+    <priority>0.5</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://www.carkinne.com/advertise</loc>
     <priority>0.5</priority>
     <changefreq>monthly</changefreq>
