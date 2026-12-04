@@ -99,7 +99,13 @@ const Collection = ({ mode }: { mode: Mode }) => {
 
   const faq = [
     {
-      q: `How much do ${heading.split(' (')[0].toLowerCase()} cost in Nepal?`,
+      q: mode === 'brand'
+        ? `How much does a ${titleize(param)} car cost in Nepal?`
+        : mode === 'budget' && BUDGET_BANDS[param]
+          ? `Which new cars in Nepal are priced ${BUDGET_BANDS[param].label.toLowerCase()}?`
+          : mode === 'body'
+            ? `How much does a ${titleize(param)} car cost in Nepal?`
+            : `How much do ${titleize(param)} cars cost in Nepal?`,
       a: filtered.length
         ? `Prices currently range from Rs ${Math.min(...filtered.map((c) => c.ex_showroom_price)).toLocaleString('en-IN')} to Rs ${Math.max(...filtered.map((c) => c.ex_showroom_price)).toLocaleString('en-IN')} ex-showroom. On-road prices (with road tax and insurance) are shown on each car page.`
         : 'Prices are listed on each car page and updated monthly against official distributor price lists.',
