@@ -17,7 +17,7 @@ const EditorialPolicy = () => {
     },
     {
       title: 'Where our prices come from',
-      body: 'Ex-showroom prices are compiled from official distributor and authorised dealer price lists in Nepal. On-road prices additionally include estimated first-year provincial road tax and compulsory third-party insurance. We do not republish unverified prices from classifieds, individual sellers, or unofficial sources.',
+      body: 'Ex-showroom prices are compiled from official distributor announcements, authorised dealer price lists, and published Nepali automotive sources. On-road prices additionally include estimated first-year provincial road tax and compulsory third-party insurance. We do not republish unverified prices from classifieds or individual sellers.',
     },
     {
       title: 'How often we update',
@@ -25,7 +25,7 @@ const EditorialPolicy = () => {
     },
     {
       title: 'How we verify',
-      body: 'Every price is cross-checked against at least one official source (distributor price list, dealer quotation, or company announcement) before publication. Where sources conflict, we use the distributor\u2019s official price list and note the discrepancy. Images and specifications are matched to the variant actually sold in Nepal, not international variants.',
+      body: 'Prices are cross-checked against at least one published source — distributor announcements, dealer price lists, or established Nepali automotive publications — before publication. Where sources conflict, we note the discrepancy rather than guess. Images and specifications are matched to the variant actually sold in Nepal, not international variants.',
     },
     {
       title: 'EMI estimates',
