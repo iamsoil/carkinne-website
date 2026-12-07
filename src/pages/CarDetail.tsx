@@ -904,7 +904,7 @@ const CarDetail = () => {
               marginBottom: '10px'
             }}>
               <img 
-                src={car.images[activeImageIndex] || 'https://placehold.co/800x600/cccccc/ffffff?text=Car+Image'} 
+                src={(car.images || [])[activeImageIndex] || 'https://placehold.co/800x600/cccccc/ffffff?text=Car+Image'} 
                 alt={`${car.brand} ${car.name}`} 
                 style={{
                   width: '100%',
@@ -960,7 +960,7 @@ const CarDetail = () => {
               overflowX: 'auto',
               paddingBottom: '4px'
             }}>
-              {car.images.map((image: string, index: number) => (
+              {(car.images || []).map((image: string, index: number) => (
                 <button
                   key={index}
                   onClick={() => setActiveImageIndex(index)}
@@ -1752,7 +1752,7 @@ const CarDetail = () => {
                 {['White Pearl', 'Silver', 'Black', 'Red', 'Blue', 'Bronze'].map((color, index) => (
                   <div 
                     key={index}
-                    onClick={() => setActiveImageIndex(index % car.images.length)}
+                    onClick={() => setActiveImageIndex(index % ((car.images || [1]).length))}
                     style={{
                       border: '1px solid #e5e5e5',
                       borderRadius: '12px',

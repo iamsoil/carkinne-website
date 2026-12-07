@@ -14,7 +14,7 @@
   "transmission": "CVT",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Toyota+Camry"
   ],
@@ -45,7 +45,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Toyota+Land+Cruiser+250"
   ],
@@ -76,7 +76,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Toyota+Land+Cruiser+300"
   ],
@@ -107,7 +107,7 @@
   "transmission": "Manual",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Toyota+Land+Cruiser+70"
   ],
@@ -138,7 +138,7 @@
   "transmission": "CVT",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Toyota+Yaris+Cross"
   ],
@@ -169,7 +169,7 @@
   "transmission": "Manual",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Suzuki+Alto+K10"
   ],
@@ -200,7 +200,7 @@
   "transmission": "Manual",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Suzuki+Brezza"
   ],
@@ -231,7 +231,7 @@
   "transmission": "Manual",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Suzuki+Celerio"
   ],
@@ -262,7 +262,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Suzuki+E-Vitara"
   ],
@@ -293,7 +293,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Suzuki+Fronx"
   ],
@@ -324,7 +324,7 @@
   "transmission": "CVT",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Suzuki+Victoris"
   ],
@@ -355,7 +355,7 @@
   "transmission": "Manual",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Suzuki+Wagon+R"
   ],
@@ -386,7 +386,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Hyundai+Creta+EV"
   ],
@@ -417,7 +417,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Hyundai+Exter"
   ],
@@ -448,7 +448,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 7,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Hyundai+IONIQ+9"
   ],
@@ -479,7 +479,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Hyundai+KONA+Electric"
   ],
@@ -510,7 +510,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 7,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Kia+Carens"
   ],
@@ -541,7 +541,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 7,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Kia+EV9"
   ],
@@ -572,7 +572,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Kia+Niro+EV"
   ],
@@ -603,7 +603,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 7,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Kia+Sorento"
   ],
@@ -634,7 +634,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Kia+Syros+EV"
   ],
@@ -665,7 +665,7 @@
   "transmission": "CVT",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Honda+Amaze"
   ],
@@ -696,7 +696,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Honda+Elevate"
   ],
@@ -727,7 +727,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=MG+Hector+Tomahawk"
   ],
@@ -758,7 +758,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=MG+HS"
   ],
@@ -789,7 +789,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=MG+IM6"
   ],
@@ -820,7 +820,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=MG+Majestor"
   ],
@@ -851,7 +851,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=MG+MG4"
   ],
@@ -882,7 +882,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=MG+MGS5+EV"
   ],
@@ -913,7 +913,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=MG+MGS6+EV"
   ],
@@ -944,7 +944,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=MG+U9+EV"
   ],
@@ -975,7 +975,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=MG+Windsor"
   ],
@@ -1006,7 +1006,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Tata+Curvv+EV"
   ],
@@ -1037,7 +1037,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Tata+Punch+EV"
   ],
@@ -1068,7 +1068,7 @@
   "transmission": "Manual",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Tata+Tiago"
   ],
@@ -1099,7 +1099,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Tata+Tiago+EV"
   ],
@@ -1130,7 +1130,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Tata+XPRES-T+EV"
   ],
@@ -1161,7 +1161,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Mahindra+BE+6"
   ],
@@ -1192,7 +1192,7 @@
   "transmission": "Manual",
   "mileage_kmpl": null,
   "seating": 7,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Mahindra+Bolero+Neo"
   ],
@@ -1223,7 +1223,7 @@
   "transmission": "Manual",
   "mileage_kmpl": null,
   "seating": 7,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Mahindra+Scorpio+Classic"
   ],
@@ -1254,7 +1254,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Mahindra+XEV+9e"
   ],
@@ -1285,7 +1285,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 7,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Mahindra+XEV+9S"
   ],
@@ -1316,7 +1316,7 @@
   "transmission": "Manual",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Mahindra+XUV+3XO"
   ],
@@ -1347,7 +1347,7 @@
   "transmission": "Manual",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Mahindra+XUV300"
   ],
@@ -1378,7 +1378,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Nissan+Leaf"
   ],
@@ -1409,7 +1409,7 @@
   "transmission": "CVT",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Nissan+Magnite"
   ],
@@ -1440,7 +1440,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 7,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Nissan+Patrol+GRX"
   ],
@@ -1471,7 +1471,7 @@
   "transmission": "Manual",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=Nissan+Tekton"
   ],
@@ -1502,7 +1502,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=BYD+Atto+1"
   ],
@@ -1533,7 +1533,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=BYD+Atto+2+EV"
   ],
@@ -1564,7 +1564,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 7,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=BYD+M6"
   ],
@@ -1595,7 +1595,7 @@
   "transmission": "Automatic",
   "mileage_kmpl": null,
   "seating": 5,
-  "colors": null,
+  "colors": [],
   "images": [
    "https://placehold.co/800x500/1d1d1f/ffffff?text=BYD+Sealion+7"
   ],
