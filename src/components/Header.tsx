@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Menu, Search, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 
 const Header = () => {
@@ -153,9 +153,9 @@ const Header = () => {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
-              <a
+              <Link
                 key={item.name}
-                href={item.href}
+                to={item.href}
                 style={{
                   fontSize: '14px',
                   fontWeight: location.pathname === item.href ? '700' : '500',
@@ -185,7 +185,7 @@ const Header = () => {
                   transition: 'width 0.3s',
                   borderRadius: '2px',
                 }} />
-              </a>
+              </Link>
             ))}
           </nav>
 

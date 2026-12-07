@@ -116,6 +116,10 @@ const Index = () => {
     },
   ];
 
+  // Hide expired offers (stale "expired" badges read as an abandoned site)
+  const liveOffers = offers.filter(o => new Date(o.valid_until) >= new Date());
+  const displayOffers = liveOffers.length ? liveOffers : [offers[0]];
+
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768)
     window.addEventListener('resize', handleResize)
@@ -177,12 +181,12 @@ const Index = () => {
           100% { transform: translateX(-25%); }
         }
         .brand-logo {
-          filter: grayscale(100%) opacity(45%");
+          filter: grayscale(100%) opacity(45%);
           transition: filter 0.3s ease;
           cursor: pointer;
         }
         .brand-logo:hover {
-          filter: grayscale(0%) opacity(100%");
+          filter: grayscale(0%) opacity(100%);
         }
       `}</style>
 
@@ -190,7 +194,7 @@ const Index = () => {
       <section style={{
         position: 'relative',
         height: isMobile ? '80vh' : '75vh',
-        backgroundImage: 'url(https://pbktycczurhclouptznf.supabase.co/storage/v1/object/public/web-images/carkinne-hero.png)',
+        backgroundImage: 'linear-gradient(105deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.38) 45%, rgba(0,0,0,0.05) 100%), url(https://pbktycczurhclouptznf.supabase.co/storage/v1/object/public/web-images/carkinne-hero.png)',
         backgroundSize: 'cover',
         backgroundPosition: 'center center',
         backgroundRepeat: 'no-repeat',
@@ -742,7 +746,7 @@ const Index = () => {
             gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)',
             gap: '16px',
           }}>
-            {offers.map(offer => (
+            {displayOffers.map(offer => (
               <div
                 key={offer.id}
                 style={{
