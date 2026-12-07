@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { supabase } from '@/integrations/supabase/client';
 import SEO from '@/components/SEO';
-import CarCard from '@/components/CarCard';
+import CarCard, { type CarCardProps } from '@/components/CarCard';
+import AdSlot from '@/components/AdSlot';
 
 type Mode = 'brand' | 'budget' | 'body' | 'fuel';
 
@@ -177,8 +178,11 @@ const Collection = ({ mode }: { mode: Mode }) => {
           >
             {[...filtered]
               .sort((a, b) => a.ex_showroom_price - b.ex_showroom_price)
-              .map((car) => (
-                <CarCard key={car.id} {...(car as never)} />
+              .map((car: Car, i: number) => (
+                <div key={car.id} style={{ display: 'contents' }}>
+                  <CarCard {...(car as unknown as CarCardProps)} />
+                  {(i + 1) % 12 === 0 && <AdSlot placement={`collection-${mode}-${param}`} size="leaderboard" />}
+                </div>
               ))}
           </div>
         )}

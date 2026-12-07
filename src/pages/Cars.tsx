@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import { useCompare } from '@/contexts/CompareContext';
 import CarCard from '@/components/CarCard';
+import AdSlot from '@/components/AdSlot';
 import SEO from '@/components/SEO';
 
 const IconSearch = () => (
@@ -777,8 +778,11 @@ const Cars = () => {
               gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
               gap: '16px',
             }}>
-              {filteredCars.map(car => (
-                <CarCard key={car.id} {...car} />
+              {filteredCars.map((car, i) => (
+                <>
+                  <CarCard key={car.id} {...car} />
+                  {(i + 1) % 12 === 0 && <AdSlot placement="cars-grid" size="leaderboard" />}
+                </>
               ))}
             </div>
           ) : (

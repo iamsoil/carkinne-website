@@ -5,7 +5,8 @@ import 'leaflet/dist/leaflet.css'
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '@/lib/supabase'
-import SEO from '@/components/SEO'
+import SEO from '@/components/SEO';
+import ListCta from '@/components/ListCta';
 
 delete (L.Icon.Default.prototype as any)._getIconUrl
 L.Icon.Default.mergeOptions({
@@ -600,6 +601,7 @@ const Showrooms = () => {
           )}
         </div>
       </div>
+      <ListCta kind="showroom" />
     </div>
   )
 }

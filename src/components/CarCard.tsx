@@ -6,7 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { useCompare } from '@/contexts/CompareContext';
 import { useNavigate } from 'react-router-dom';
 
-interface CarCardProps {
+export interface CarCardProps {
   id: string;
   name: string;
   brand: string;
