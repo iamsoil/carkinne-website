@@ -77,7 +77,9 @@ const CarCard = ({
           {images && images.length > 0 ? (
             <img 
               src={images[0]} 
-              alt={`${brand} ${name}`} 
+              alt={`${brand} ${name}`}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           ) : (
