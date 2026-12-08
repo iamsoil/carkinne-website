@@ -47,6 +47,14 @@ try {
   }
 
   const cars = await res.json();
+
+  let posts = [];
+  try {
+    const pres = await fetch(`${url}/rest/v1/blog_posts?select=slug,created_at&is_published=eq.true&limit=200`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` }
+    });
+    if (pres.ok) posts = await pres.json();
+  } catch { posts = []; }
   const sitemapPath = resolve(root, 'public/sitemap.xml');
   
   const staticUrls = [
@@ -97,10 +105,16 @@ try {
     xml += `  <url>\n    <loc>${BASE}/cars/${c.slug}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>0.7</priority>\n    <changefreq>weekly</changefreq>\n  </url>\n`;
   }
 
-  xml += `</urlset>\n`;
+  // Blog posts
+  for (const p of posts) {
+    if (!p.slug) continue;
+    xml += `  <url>\n    <loc>${BASE}/blog/${p.slug}</loc>\n    <lastmod>${(p.created_at || new Date().toISOString()).slice(0, 10)}</lastmod>\n    <priority>0.6</priority>\n    <changefreq>monthly</changefreq>\n  </url>\n`;
+  }
 
-  writeFileSync(sitemapPath, xml, 'utf8');
-  console.log(`✅ Sitemap successfully generated with ${staticUrls.length} static URLs + ${cars.length} car URLs (${staticUrls.length + cars.length} total).`);
+  xml += '</urlset>\n';
+
+  writeFileSync(sitemapPath, xml, 'utf-8');
+  console.log(`✅ Sitemap successfully generated with ${staticUrls.length} static URLs + ${cars.length} car URLs + ${posts.length} blog URLs (${staticUrls.length + cars.length + posts.length} total).`);
 } catch (err) {
   console.error('❌ Sitemap generation failed:', err);
   process.exit(1);
