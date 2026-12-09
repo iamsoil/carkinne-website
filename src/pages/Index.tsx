@@ -172,7 +172,7 @@ const Index = () => {
     }}>
       <SEO
         title="Nepal's Smartest Car Buying Guide"
-        description="Compare 230+ car prices in Nepal — ex-showroom and on-road, EMI calculator, 39 brands, showrooms and EV charging across Nepal. Updated monthly."
+        description="Compare 200+ car prices in Nepal — ex-showroom and on-road, EMI calculator, 39 brands, showrooms and EV charging across Nepal. Updated monthly."
         canonicalPath="/"
       />
       <style>{`
@@ -306,7 +306,7 @@ const Index = () => {
             fontSize: '12px',
             margin: '12px 0 14px',
           }}>
-            230+ Cars · 39 Brands · 27+ Showrooms · Updated Monthly
+            200+ Cars · 39 Brands · 27+ Showrooms · Updated Monthly
           </div>
 
           {/* Quick filter pills */}
