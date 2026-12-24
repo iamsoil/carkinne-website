@@ -512,6 +512,7 @@ const CarDetail = () => {
   const [similarCars, setSimilarCars] = useState<any[]>([]);
   const [showrooms, setShowrooms] = useState<any[]>([]);
   const [offers, setOffers] = useState<any[]>([]);
+  const [brandCars, setBrandCars] = useState<any[]>([]);
   const [expandedOnRoad, setExpandedOnRoad] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const [activeTab, setActiveTab] = useState('specs');
@@ -533,8 +534,24 @@ const CarDetail = () => {
       fetchSimilarCars();
       fetchShowrooms();
       fetchOffers();
+      fetchBrandCars();
     }
   }, [car]);
+
+  const fetchBrandCars = async () => {
+    if (!car) return;
+    try {
+      const { data, error } = await supabase
+        .from('cars')
+        .select('id,name,slug,brand,variant,ex_showroom_price,fuel_type,images')
+        .eq('brand', car.brand)
+        .neq('id', car.id)
+        .limit(6);
+      if (!error) setBrandCars(data || []);
+    } catch (err) {
+      console.error('Error fetching brand cars:', err);
+    }
+  };
 
   const fetchCar = async () => {
     try {
@@ -804,6 +821,71 @@ const CarDetail = () => {
   const seoCanonical = `/cars/${car.slug || slug}`;
   const seoOgImage = car.images?.[0] || car.image_url;
 
+  // Data-grounded overview text (no invented specs)
+  const isEV = car.is_electric || (car.fuel_type || '').toLowerCase() === 'electric';
+  const powertrain = isEV
+    ? (car.battery_range_km ? `battery-electric powertrain with a range of up to ${car.battery_range_km} km per charge` : 'battery-electric powertrain')
+    : `${car.engine_cc && car.engine_cc > 0 ? `${car.engine_cc} cc ` : ''}${car.fuel_type?.toLowerCase() || ''} engine`;
+  const brandSlug = (car.brand || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const categorySlug = (car.category || '').toLowerCase();
+  const onRoadTotal = car.on_road_price || (onRoadBreakdown ? onRoadBreakdown.total : null);
+
+  const overviewP1 = `The ${car.name}${car.variant && car.variant !== car.name ? ` ${car.variant}` : ''} is a ${car.seating ? `${car.seating}-seater ` : ''}${categorySlug || 'car'} from ${car.brand}, listed in Nepal at ${formatNPR(car.ex_showroom_price)} ex-showroom${car.price_on_request ? ' (price on request — confirm with the dealer)' : ''}. ${onRoadTotal ? `The estimated on-road price, including registration, insurance and road tax, is around ${formatNPR(onRoadTotal)}.` : ''} Prices in Nepal are set by the authorised distributor and can change — see our editorial policy for how we track them.`;
+
+  const overviewP2 = `It comes with a ${powertrain}${car.transmission ? ` paired with a ${car.transmission.toLowerCase()} gearbox` : ''}${car.mileage_kmpl ? `, a claimed mileage of ${car.mileage_kmpl} kmpl` : ''}. With a 10% down payment and a 5-year loan at 10% annual interest, the ${car.name} works out to a monthly EMI of about ${formatNPR(emi)}. You can compare it with other ${car.brand} models in Nepal or explore more ${categorySlug || 'car'}s by budget before you decide.`;
+
+  // FAQ from real data
+  const faqs = [
+    {
+      q: `What is the price of ${car.brand} ${car.name} in Nepal?`,
+      a: `The ${car.brand} ${car.name} costs ${formatNPR(car.ex_showroom_price)} ex-showroom in Nepal${onRoadTotal ? `, with an estimated on-road price of around ${formatNPR(onRoadTotal)} including registration, insurance and road tax` : ''}. Prices are updated from distributor price lists.`
+    },
+    {
+      q: `What is the EMI for ${car.name}?`,
+      a: `With a 10% down payment and a 5-year loan at 10% annual interest, the estimated monthly EMI is about ${formatNPR(emi)}. Adjust down payment, tenure and interest rate in the EMI calculator on this page.`
+    },
+    {
+      q: `Is the ${car.name} electric or petrol?`,
+      a: isEV
+        ? `Yes, the ${car.name} is a battery-electric vehicle${car.battery_range_km ? ` with a range of up to ${car.battery_range_km} km per charge` : ''}.`
+        : `The ${car.name} runs on ${car.fuel_type?.toLowerCase() || 'fuel'}${car.engine_cc && car.engine_cc > 0 ? ` with a ${car.engine_cc} cc engine` : ''}.`
+    },
+    {
+      q: `Where can I buy the ${car.name} in Nepal?`,
+      a: `${showrooms.length > 0 ? `There ${showrooms.length === 1 ? 'is' : 'are'} ${showrooms.length} authorised ${car.brand} showroom${showrooms.length === 1 ? '' : 's'} listed on this page` : `Contact an authorised ${car.brand} dealer`} — see the showroom section above for addresses, phone numbers, opening hours and directions.`
+    },
+  ];
+
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(f => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+
+  const productJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Car',
+    name: `${car.brand} ${car.name} ${car.variant || ''}`.trim(),
+    brand: { '@type': 'Brand', name: car.brand },
+    model: car.model || car.name,
+    vehicleConfiguration: car.variant || undefined,
+    fuelType: car.fuel_type || undefined,
+    seatingCapacity: car.seating || undefined,
+    ...(car.price_on_request ? {} : {
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'NPR',
+        price: car.ex_showroom_price,
+        availability: car.is_discontinued ? 'https://schema.org/Discontinued' : 'https://schema.org/InStock',
+        url: `https://www.carkinne.com/cars/${car.slug || slug}`,
+      },
+    }),
+  };
+
   return (
     <div style={{
       fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif',
@@ -816,6 +898,8 @@ const CarDetail = () => {
         canonicalPath={seoCanonical}
         ogImage={seoOgImage}
       />
+      <script type="application/ld+json">{JSON.stringify(productJsonLd)}</script>
+      <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
 
       {/* BREADCRUMB */}
       <div style={{
@@ -1251,14 +1335,16 @@ const CarDetail = () => {
               fontWeight: '700',
               color: '#1d1d1f'
             }}>
-              {car.engine_cc} cc
+              {isEV
+                ? (car.battery_range_km ? `${car.battery_range_km} km` : 'Electric')
+                : (car.engine_cc && car.engine_cc > 0 ? `${car.engine_cc} cc` : 'N/A')}
             </div>
             <div style={{
               fontSize: isMobile ? '10px' : '11px',
               color: '#6e6e73',
               marginTop: '2px'
             }}>
-              Engine
+              {isEV ? 'Range' : 'Engine'}
             </div>
           </div>
           <div
@@ -1383,6 +1469,70 @@ const CarDetail = () => {
           </div>
         </div>
 
+        {/* OVERVIEW / DESCRIPTION */}
+        <div style={{
+          background: 'white',
+          border: '1px solid #e5e5e5',
+          borderRadius: '16px',
+          padding: '24px',
+          marginTop: '24px',
+          lineHeight: 1.7,
+        }}>
+          <div style={{
+            fontSize: isMobile ? '18px' : '22px',
+            fontWeight: '800',
+            color: '#1d1d1f',
+            letterSpacing: '-0.5px',
+            margin: '0 0 12px',
+          }}>
+            {car.brand} {car.name} Overview
+          </div>
+          <p style={{ fontSize: '14px', color: '#1d1d1f', margin: '0 0 12px' }}>
+            {car.description || overviewP1}
+          </p>
+          <p style={{ fontSize: '14px', color: '#1d1d1f', margin: '0 0 16px' }}>
+            {overviewP2}
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+            <a href={`/brand/${brandSlug}`} style={{ fontSize: '12px', fontWeight: '600', color: '#e8531a', textDecoration: 'none', border: '1px solid #fde8da', borderRadius: '100px', padding: '6px 14px' }}>
+              All {car.brand} cars in Nepal →
+            </a>
+            {categorySlug && (
+              <a href={`/body/${categorySlug}`} style={{ fontSize: '12px', fontWeight: '600', color: '#e8531a', textDecoration: 'none', border: '1px solid #fde8da', borderRadius: '100px', padding: '6px 14px' }}>
+                More {categorySlug}s in Nepal →
+              </a>
+            )}
+            <a href="/cars" style={{ fontSize: '12px', fontWeight: '600', color: '#6e6e73', textDecoration: 'none', border: '1px solid #e5e5e5', borderRadius: '100px', padding: '6px 14px' }}>
+              Compare all car prices →
+            </a>
+          </div>
+        </div>
+
+        {/* FAQ */}
+        <div style={{ marginTop: '24px' }}>
+          <div style={{
+            fontSize: isMobile ? '18px' : '22px',
+            fontWeight: '800',
+            color: '#1d1d1f',
+            letterSpacing: '-0.5px',
+            margin: '0 0 16px',
+          }}>
+            {car.brand} {car.name} — Frequently Asked Questions
+          </div>
+          {faqs.map((f, i) => (
+            <div key={i} style={{
+              background: 'white',
+              border: '1px solid #e5e5e5',
+              borderRadius: '12px',
+              padding: '16px 20px',
+              marginBottom: '10px',
+            }}>
+              <h3 style={{ fontSize: '14px', fontWeight: '700', color: '#1d1d1f', margin: '0 0 6px' }}>{f.q}</h3>
+              <p style={{ fontSize: '13px', color: '#6e6e73', margin: 0, lineHeight: 1.6 }}>{f.a}</p>
+            </div>
+          ))}
+        </div>
+
         {/* TABS SECTION */}
         <div style={{ marginTop: '24px' }}>
           {/* Tab bar */}
@@ -1395,9 +1545,9 @@ const CarDetail = () => {
           }}>
             {[
               { id: 'specs', label: 'Specifications' },
-              { id: 'features', label: 'Features' },
-              { id: 'colors', label: 'Colors' },
-              { id: 'variants', label: 'Variants' },
+              ...(car.features && car.features.length ? [{ id: 'features', label: 'Features' }] : []),
+              ...(car.colors && car.colors.length ? [{ id: 'colors', label: 'Colors' }] : []),
+              ...(brandCars.length ? [{ id: 'variants', label: `More from ${car.brand}` }] : []),
               { id: 'emi', label: 'EMI Calculator' }
             ].map(tab => (
               <button
@@ -1423,7 +1573,7 @@ const CarDetail = () => {
             ))}
           </div>
 
-          {/* Tab: Specifications */}
+          {/* Tab: Specifications — real DB data only */}
           {activeTab === 'specs' && (
             <div style={{
               background: 'white',
@@ -1440,234 +1590,40 @@ const CarDetail = () => {
                   fontWeight: '800',
                   margin: '0'
                 }}>
-                  Full Specifications
+                  {car.name} Specifications
                 </h3>
               </div>
-              <div style={{
-                padding: '20px',
-                display: 'grid',
-                gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
-                gap: '24px'
-              }}>
-                <div>
-                  <h4 style={{
-                    fontSize: '13px',
-                    fontWeight: '700',
-                    color: '#6e6e73',
-                    textTransform: 'uppercase',
-                    letterSpacing: '1px',
-                    marginBottom: '12px'
-                  }}>
-                    Engine & Performance
-                  </h4>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    padding: '8px 0',
-                    borderBottom: '1px solid #f5f5f5',
-                    fontSize: '13px'
-                  }}>
-                    <span style={{ color: '#6e6e73' }}>Engine Type</span>
-                    <span style={{ color: '#1d1d1f', fontWeight: '600', textAlign: 'right' }}>Turbocharged</span>
-                  </div>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    padding: '8px 0',
-                    borderBottom: '1px solid #f5f5f5',
-                    fontSize: '13px'
-                  }}>
-                    <span style={{ color: '#6e6e73' }}>Engine Size</span>
-                    <span style={{ color: '#1d1d1f', fontWeight: '600', textAlign: 'right' }}>{car.engine_cc} cc</span>
-                  </div>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    padding: '8px 0',
-                    borderBottom: '1px solid #f5f5f5',
-                    fontSize: '13px'
-                  }}>
-                    <span style={{ color: '#6e6e73' }}>Max Power</span>
-                    <span style={{ color: '#1d1d1f', fontWeight: '600', textAlign: 'right' }}>150 bhp</span>
-                  </div>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    padding: '8px 0',
-                    borderBottom: '1px solid #f5f5f5',
-                    fontSize: '13px'
-                  }}>
-                    <span style={{ color: '#6e6e73' }}>Max Torque</span>
-                    <span style={{ color: '#1d1d1f', fontWeight: '600', textAlign: 'right' }}>250 Nm</span>
-                  </div>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    padding: '8px 0',
-                    borderBottom: '1px solid #f5f5f5',
-                    fontSize: '13px'
-                  }}>
-                    <span style={{ color: '#6e6e73' }}>Fuel System</span>
-                    <span style={{ color: '#1d1d1f', fontWeight: '600', textAlign: 'right' }}>Direct Injection</span>
-                  </div>
-                  
-                  <h4 style={{
-                    fontSize: '13px',
-                    fontWeight: '700',
-                    color: '#6e6e73',
-                    textTransform: 'uppercase',
-                    letterSpacing: '1px',
-                    marginBottom: '12px',
-                    marginTop: '24px'
-                  }}>
-                    Dimensions & Weight
-                  </h4>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    padding: '8px 0',
-                    borderBottom: '1px solid #f5f5f5',
-                    fontSize: '13px'
-                  }}>
-                    <span style={{ color: '#6e6e73' }}>Length</span>
-                    <span style={{ color: '#1d1d1f', fontWeight: '600', textAlign: 'right' }}>4795 mm</span>
-                  </div>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    padding: '8px 0',
-                    borderBottom: '1px solid #f5f5f5',
-                    fontSize: '13px'
-                  }}>
-                    <span style={{ color: '#6e6e73' }}>Width</span>
-                    <span style={{ color: '#1d1d1f', fontWeight: '600', textAlign: 'right' }}>1855 mm</span>
-                  </div>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    padding: '8px 0',
-                    borderBottom: '1px solid #f5f5f5',
-                    fontSize: '13px'
-                  }}>
-                    <span style={{ color: '#6e6e73' }}>Height</span>
-                    <span style={{ color: '#1d1d1f', fontWeight: '600', textAlign: 'right' }}>1835 mm</span>
-                  </div>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    padding: '8px 0',
-                    borderBottom: '1px solid #f5f5f5',
-                    fontSize: '13px'
-                  }}>
-                    <span style={{ color: '#6e6e73' }}>Wheelbase</span>
-                    <span style={{ color: '#1d1d1f', fontWeight: '600', textAlign: 'right' }}>2745 mm</span>
-                  </div>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    padding: '8px 0',
-                    borderBottom: '1px solid #f5f5f5',
-                    fontSize: '13px'
-                  }}>
-                    <span style={{ color: '#6e6e73' }}>Kerb Weight</span>
-                    <span style={{ color: '#1d1d1f', fontWeight: '600', textAlign: 'right' }}>2180 kg</span>
-                  </div>
-                </div>
-                
-                <div>
-                  <h4 style={{
-                    fontSize: '13px',
-                    fontWeight: '700',
-                    color: '#6e6e73',
-                    textTransform: 'uppercase',
-                    letterSpacing: '1px',
-                    marginBottom: '12px'
-                  }}>
-                    Suspension & Brakes
-                  </h4>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    padding: '8px 0',
-                    borderBottom: '1px solid #f5f5f5',
-                    fontSize: '13px'
-                  }}>
-                    <span style={{ color: '#6e6e73' }}>Front Suspension</span>
-                    <span style={{ color: '#1d1d1f', fontWeight: '600', textAlign: 'right' }}>MacPherson Strut</span>
-                  </div>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    padding: '8px 0',
-                    borderBottom: '1px solid #f5f5f5',
-                    fontSize: '13px'
-                  }}>
-                    <span style={{ color: '#6e6e73' }}>Rear Suspension</span>
-                    <span style={{ color: '#1d1d1f', fontWeight: '600', textAlign: 'right' }}>Multi-link</span>
-                  </div>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    padding: '8px 0',
-                    borderBottom: '1px solid #f5f5f5',
-                    fontSize: '13px'
-                  }}>
-                    <span style={{ color: '#6e6e73' }}>Front Brakes</span>
-                    <span style={{ color: '#1d1d1f', fontWeight: '600', textAlign: 'right' }}>Ventilated Disc</span>
-                  </div>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    padding: '8px 0',
-                    borderBottom: '1px solid #f5f5f5',
-                    fontSize: '13px'
-                  }}>
-                    <span style={{ color: '#6e6e73' }}>Rear Brakes</span>
-                    <span style={{ color: '#1d1d1f', fontWeight: '600', textAlign: 'right' }}>Disc</span>
-                  </div>
-                  
-                  <h4 style={{
-                    fontSize: '13px',
-                    fontWeight: '700',
-                    color: '#6e6e73',
-                    textTransform: 'uppercase',
-                    letterSpacing: '1px',
-                    marginBottom: '12px',
-                    marginTop: '24px'
-                  }}>
-                    Fuel & Tyres
-                  </h4>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    padding: '8px 0',
-                    borderBottom: '1px solid #f5f5f5',
-                    fontSize: '13px'
-                  }}>
-                    <span style={{ color: '#6e6e73' }}>Fuel Tank Capacity</span>
-                    <span style={{ color: '#1d1d1f', fontWeight: '600', textAlign: 'right' }}>80 L</span>
-                  </div>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    padding: '8px 0',
-                    borderBottom: '1px solid #f5f5f5',
-                    fontSize: '13px'
-                  }}>
-                    <span style={{ color: '#6e6e73' }}>Tyre Size</span>
-                    <span style={{ color: '#1d1d1f', fontWeight: '600', textAlign: 'right' }}>265/60 R18</span>
-                  </div>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    padding: '8px 0',
-                    borderBottom: '1px solid #f5f5f5',
-                    fontSize: '13px'
-                  }}>
-                    <span style={{ color: '#6e6e73' }}>Spare Wheel</span>
-                    <span style={{ color: '#1d1d1f', fontWeight: '600', textAlign: 'right' }}>Full Size</span>
-                  </div>
-                </div>
+              <div style={{ padding: '20px' }}>
+                {[
+                  ['Variant', car.variant || car.name],
+                  ['Model Year', car.year],
+                  ['Body Type', car.category],
+                  ['Fuel Type', car.fuel_type],
+                  isEV ? ['Range', car.battery_range_km ? `${car.battery_range_km} km` : 'Electric motor'] : ['Engine', car.engine_cc ? `${car.engine_cc} cc` : null],
+                  ['Transmission', car.transmission],
+                  ['Seating', car.seating ? `${car.seating} seats` : null],
+                  ['Mileage', car.mileage_kmpl ? `${car.mileage_kmpl} kmpl` : null],
+                  ['Ex-showroom Price', car.price_on_request ? 'Price on request' : formatNPR(car.ex_showroom_price)],
+                  ['Estimated On-Road Price', onRoadTotal ? formatNPR(onRoadTotal) : null],
+                  ['Status', car.is_discontinued ? 'Discontinued' : 'On sale'],
+                ]
+                  .filter(([, v]) => v !== null && v !== undefined && v !== '' && !(Array.isArray(v) === false && typeof v === 'object'))
+                  .map(([label, value], i) => (
+                    <div key={i} style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      padding: '10px 0',
+                      borderBottom: '1px solid #f5f5f5',
+                      fontSize: '13px'
+                    }}>
+                      <span style={{ color: '#6e6e73' }}>{label}</span>
+                      <span style={{ color: '#1d1d1f', fontWeight: '600', textAlign: 'right' }}>{String(value)}</span>
+                    </div>
+                  ))}
+                <p style={{ fontSize: '11px', color: '#6e6e73', marginTop: '12px', lineHeight: 1.6 }}>
+                  Specifications are compiled from distributor announcements and published price lists. Confirm exact
+                  specifications with an authorised {car.brand} dealer before purchase.
+                </p>
               </div>
             </div>
           )}
@@ -1698,13 +1654,7 @@ const CarDetail = () => {
                 gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))',
                 gap: '10px'
               }}>
-                {[
-                  'ABS', 'Airbags (6)', 'Sunroof', 'LED Headlights',
-                  'Automatic Climate Control', 'Touchscreen Infotainment',
-                  'Bluetooth Connectivity', 'Cruise Control',
-                  'Parking Sensors', 'Keyless Entry',
-                  'Push Button Start', 'Electric Folding Mirrors'
-                ].map((feature, index) => (
+                {(car.features || []).map((feature: string, index: number) => (
                   <div 
                     key={index}
                     style={{
@@ -1749,7 +1699,7 @@ const CarDetail = () => {
                 gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))',
                 gap: '12px'
               }}>
-                {['White Pearl', 'Silver', 'Black', 'Red', 'Blue', 'Bronze'].map((color, index) => (
+                {(car.colors || []).map((color: string, index: number) => (
                   <div 
                     key={index}
                     onClick={() => setActiveImageIndex(index % ((car.images || [1]).length))}
@@ -1787,7 +1737,7 @@ const CarDetail = () => {
             </div>
           )}
 
-          {/* Tab: Variants */}
+          {/* Tab: More from brand — real DB rows only */}
           {activeTab === 'variants' && (
             <div style={{
               background: 'white',
@@ -1804,296 +1754,41 @@ const CarDetail = () => {
                   fontWeight: '800',
                   margin: '0'
                 }}>
-                  {car.name} Variants
+                  More {car.brand} Cars in Nepal
                 </h3>
               </div>
-              {isMobile ? (
-                <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                  <div style={{
-                    padding: '16px',
-                    border: '1px solid #e5e5e5',
-                    borderRadius: '12px',
-                    background: '#fff8f5'
-                  }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                      <div>
-                        <div style={{ fontSize: '14px', fontWeight: '700', color: '#1d1d1f' }}>
-                          {car.name} {car.variant}
-                        </div>
-                        <div style={{ fontSize: '12px', color: '#6e6e73' }}>
-                          Automatic
-                        </div>
-                      </div>
-                      <div style={{ fontSize: '14px', fontWeight: '700', color: '#e8531a' }}>
-                        {formatNPR(car.ex_showroom_price)}
-                      </div>
-                    </div>
-                    <div style={{ fontSize: '12px', color: '#6e6e73', marginBottom: '12px' }}>
-                      +Cruise control, Premium sound
-                    </div>
-                    <button style={{
-                      width: '100%',
-                      background: '#e8531a',
-                      color: 'white',
-                      border: 'none',
-                      borderRadius: '8px',
-                      padding: '8px',
-                      fontSize: '12px',
-                      fontWeight: '700',
+              <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                {brandCars.map(bc => (
+                  <div
+                    key={bc.id}
+                    onClick={() => navigate(`/cars/${bc.slug}`)}
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: '12px',
+                      border: '1px solid #e5e5e5',
+                      borderRadius: '12px',
+                      padding: '12px 16px',
                       cursor: 'pointer',
-                      fontFamily: 'inherit'
-                    }}>
-                      Selected
-                    </button>
+                      transition: 'border-color 0.2s',
+                      fontSize: '13px'
+                    }}
+                    onMouseEnter={e => (e.currentTarget.style.borderColor = '#e8531a')}
+                    onMouseLeave={e => (e.currentTarget.style.borderColor = '#e5e5e5')}
+                  >
+                    <span style={{ fontWeight: '600', color: '#1d1d1f' }}>
+                      {bc.name}{bc.variant && bc.variant !== bc.name ? ` ${bc.variant}` : ''}
+                      <span style={{ display: 'block', fontSize: '11px', color: '#6e6e73', fontWeight: '400', marginTop: '2px' }}>
+                        {bc.fuel_type}
+                      </span>
+                    </span>
+                    <span style={{ fontWeight: '700', color: '#e8531a', whiteSpace: 'nowrap' }}>
+                      {bc.ex_showroom_price ? formatNPR(bc.ex_showroom_price) : 'Price on request'}
+                    </span>
                   </div>
-                  <div style={{
-                    padding: '16px',
-                    border: '1px solid #e5e5e5',
-                    borderRadius: '12px'
-                  }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                      <div>
-                        <div style={{ fontSize: '14px', fontWeight: '700', color: '#1d1d1f' }}>
-                          {car.name} Base
-                        </div>
-                        <div style={{ fontSize: '12px', color: '#6e6e73' }}>
-                          Manual
-                        </div>
-                      </div>
-                      <div style={{ fontSize: '14px', fontWeight: '700', color: '#1d1d1f' }}>
-                        {formatNPR(4500000)}
-                      </div>
-                    </div>
-                    <div style={{ fontSize: '12px', color: '#6e6e73', marginBottom: '12px' }}>
-                      Basic features
-                    </div>
-                    <button style={{
-                      width: '100%',
-                      background: 'white',
-                      color: '#1d1d1f',
-                      border: '1px solid #d2d2d7',
-                      borderRadius: '8px',
-                      padding: '8px',
-                      fontSize: '12px',
-                      fontWeight: '600',
-                      cursor: 'pointer',
-                      fontFamily: 'inherit'
-                    }}>
-                      Enquire
-                    </button>
-                  </div>
-                  <div style={{
-                    padding: '16px',
-                    border: '1px solid #e5e5e5',
-                    borderRadius: '12px'
-                  }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                      <div>
-                        <div style={{ fontSize: '14px', fontWeight: '700', color: '#1d1d1f' }}>
-                          {car.name} Mid
-                        </div>
-                        <div style={{ fontSize: '12px', color: '#6e6e73' }}>
-                          Manual
-                        </div>
-                      </div>
-                      <div style={{ fontSize: '14px', fontWeight: '700', color: '#1d1d1f' }}>
-                        {formatNPR(4850000)}
-                      </div>
-                    </div>
-                    <div style={{ fontSize: '12px', color: '#6e6e73', marginBottom: '12px' }}>
-                      +Sunroof, Leather seats
-                    </div>
-                    <button style={{
-                      width: '100%',
-                      background: 'white',
-                      color: '#1d1d1f',
-                      border: '1px solid #d2d2d7',
-                      borderRadius: '8px',
-                      padding: '8px',
-                      fontSize: '12px',
-                      fontWeight: '600',
-                      cursor: 'pointer',
-                      fontFamily: 'inherit'
-                    }}>
-                      Enquire
-                    </button>
-                  </div>
-                  <div style={{
-                    padding: '16px',
-                    border: '1px solid #e5e5e5',
-                    borderRadius: '12px'
-                  }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                      <div>
-                        <div style={{ fontSize: '14px', fontWeight: '700', color: '#1d1d1f' }}>
-                          {car.name} Top
-                        </div>
-                        <div style={{ fontSize: '12px', color: '#6e6e73' }}>
-                          Automatic
-                        </div>
-                      </div>
-                      <div style={{ fontSize: '14px', fontWeight: '700', color: '#1d1d1f' }}>
-                        {formatNPR(5500000)}
-                      </div>
-                    </div>
-                    <div style={{ fontSize: '12px', color: '#6e6e73', marginBottom: '12px' }}>
-                      +360 camera, Massage seats
-                    </div>
-                    <button style={{
-                      width: '100%',
-                      background: 'white',
-                      color: '#1d1d1f',
-                      border: '1px solid #d2d2d7',
-                      borderRadius: '8px',
-                      padding: '8px',
-                      fontSize: '12px',
-                      fontWeight: '600',
-                      cursor: 'pointer',
-                      fontFamily: 'inherit'
-                    }}>
-                      Enquire
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <div style={{ overflowX: 'auto' }}>
-                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
-                    <thead>
-                      <tr style={{ background: '#f5f5f7' }}>
-                        <th style={{ fontSize: '11px', fontWeight: '700', color: '#6e6e73', textTransform: 'uppercase', letterSpacing: '1px', padding: '10px 14px', textAlign: 'left' }}>Variant</th>
-                        <th style={{ fontSize: '11px', fontWeight: '700', color: '#6e6e73', textTransform: 'uppercase', letterSpacing: '1px', padding: '10px 14px', textAlign: 'left' }}>Price</th>
-                        <th style={{ fontSize: '11px', fontWeight: '700', color: '#6e6e73', textTransform: 'uppercase', letterSpacing: '1px', padding: '10px 14px', textAlign: 'left' }}>Key Difference</th>
-                        <th style={{ fontSize: '11px', fontWeight: '700', color: '#6e6e73', textTransform: 'uppercase', letterSpacing: '1px', padding: '10px 14px', textAlign: 'left' }}>Action</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr style={{ borderBottom: '1px solid #f0f0f0' }}>
-                        <td style={{ padding: '12px 14px' }}>
-                          <div>
-                            <div style={{ fontWeight: '600' }}>{car.name} Base</div>
-                            <div style={{ fontSize: '12px', color: '#6e6e73' }}>Manual</div>
-                          </div>
-                        </td>
-                        <td style={{ padding: '12px 14px', fontWeight: '600' }}>{formatNPR(4500000)}</td>
-                        <td style={{ padding: '12px 14px', fontSize: '12px', color: '#6e6e73' }}>Basic features</td>
-                        <td style={{ padding: '12px 14px' }}>
-                          <button style={{
-                            border: '1px solid #d2d2d7',
-                            borderRadius: '8px',
-                            padding: '6px 14px',
-                            fontSize: '12px',
-                            fontWeight: '600',
-                            background: 'white',
-                            cursor: 'pointer',
-                            fontFamily: 'inherit'
-                          }}
-                          onMouseEnter={e => {
-                            e.currentTarget.style.borderColor = '#e8531a';
-                            e.currentTarget.style.color = '#e8531a';
-                          }}
-                          onMouseLeave={e => {
-                            e.currentTarget.style.borderColor = '#d2d2d7';
-                            e.currentTarget.style.color = '#1d1d1f';
-                          }}>
-                            Enquire
-                          </button>
-                        </td>
-                      </tr>
-                      <tr style={{ borderBottom: '1px solid #f0f0f0' }}>
-                        <td style={{ padding: '12px 14px' }}>
-                          <div>
-                            <div style={{ fontWeight: '600' }}>{car.name} Mid</div>
-                            <div style={{ fontSize: '12px', color: '#6e6e73' }}>Manual</div>
-                          </div>
-                        </td>
-                        <td style={{ padding: '12px 14px', fontWeight: '600' }}>{formatNPR(4850000)}</td>
-                        <td style={{ padding: '12px 14px', fontSize: '12px', color: '#6e6e73' }}>+Sunroof, Leather seats</td>
-                        <td style={{ padding: '12px 14px' }}>
-                          <button style={{
-                            border: '1px solid #d2d2d7',
-                            borderRadius: '8px',
-                            padding: '6px 14px',
-                            fontSize: '12px',
-                            fontWeight: '600',
-                            background: 'white',
-                            cursor: 'pointer',
-                            fontFamily: 'inherit'
-                          }}
-                          onMouseEnter={e => {
-                            e.currentTarget.style.borderColor = '#e8531a';
-                            e.currentTarget.style.color = '#e8531a';
-                          }}
-                          onMouseLeave={e => {
-                            e.currentTarget.style.borderColor = '#d2d2d7';
-                            e.currentTarget.style.color = '#1d1d1f';
-                          }}>
-                            Enquire
-                          </button>
-                        </td>
-                      </tr>
-                      <tr style={{ borderBottom: '1px solid #f0f0f0', background: '#fff8f5' }}>
-                        <td style={{ padding: '12px 14px' }}>
-                          <div>
-                            <div style={{ fontWeight: '600' }}>{car.name} {car.variant}</div>
-                            <div style={{ fontSize: '12px', color: '#6e6e73' }}>Automatic</div>
-                          </div>
-                        </td>
-                        <td style={{ padding: '12px 14px', fontWeight: '700', color: '#e8531a' }}>
-                          {formatNPR(car.ex_showroom_price)}
-                        </td>
-                        <td style={{ padding: '12px 14px', fontSize: '12px', color: '#6e6e73' }}>+Cruise control, Premium sound</td>
-                        <td style={{ padding: '12px 14px' }}>
-                          <button style={{
-                            background: '#e8531a',
-                            color: 'white',
-                            border: 'none',
-                            borderRadius: '8px',
-                            padding: '6px 14px',
-                            fontSize: '12px',
-                            fontWeight: '700',
-                            cursor: 'pointer',
-                            fontFamily: 'inherit'
-                          }}>
-                            Selected
-                          </button>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style={{ padding: '12px 14px' }}>
-                          <div>
-                            <div style={{ fontWeight: '600' }}>{car.name} Top</div>
-                            <div style={{ fontSize: '12px', color: '#6e6e73' }}>Automatic</div>
-                          </div>
-                        </td>
-                        <td style={{ padding: '12px 14px', fontWeight: '600' }}>{formatNPR(5500000)}</td>
-                        <td style={{ padding: '12px 14px', fontSize: '12px', color: '#6e6e73' }}>+360 camera, Massage seats</td>
-                        <td style={{ padding: '12px 14px' }}>
-                          <button style={{
-                            border: '1px solid #d2d2d7',
-                            borderRadius: '8px',
-                            padding: '6px 14px',
-                            fontSize: '12px',
-                            fontWeight: '600',
-                            background: 'white',
-                            cursor: 'pointer',
-                            fontFamily: 'inherit'
-                          }}
-                          onMouseEnter={e => {
-                            e.currentTarget.style.borderColor = '#e8531a';
-                            e.currentTarget.style.color = '#e8531a';
-                          }}
-                          onMouseLeave={e => {
-                            e.currentTarget.style.borderColor = '#d2d2d7';
-                            e.currentTarget.style.color = '#1d1d1f';
-                          }}>
-                            Enquire
-                          </button>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              )}
+                ))}
+              </div>
             </div>
           )}
 
