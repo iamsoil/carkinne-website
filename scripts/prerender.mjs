@@ -40,9 +40,11 @@ const page = await browser.newPage();
 let ok = 0, fail = [];
 for (const loc of locs) {
   try {
-    await page.goto(`http://localhost:4174${loc === '/' ? '' : loc}`, { waitUntil: 'networkidle0', timeout: 45000 });
-    // Give Helmet + Supabase data a beat; wait for non-empty root
-    await page.waitForFunction(() => document.getElementById('root')?.children.length > 0, { timeout: 20000 }).catch(() => {});
+    await page.goto(`http://localhost:4174${loc === '/' ? '' : loc}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    // Give Helmet + Supabase data a beat; wait for non-empty root.
+    // (Not networkidle0: Leaflet/OpenStreetMap tiles keep the network busy and
+    // make every car-page render time out when the tile server is slow.)
+    await page.waitForFunction(() => document.getElementById('root')?.children.length > 0, { timeout: 30000 }).catch(() => {});
     await new Promise(r => setTimeout(r, 500));
     const html = await page.content();
     // write to dist/<path>/index.html

@@ -515,7 +515,6 @@ const CarDetail = () => {
   const [brandCars, setBrandCars] = useState<any[]>([]);
   const [expandedOnRoad, setExpandedOnRoad] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
-  const [activeTab, setActiveTab] = useState('specs');
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
@@ -1535,46 +1534,8 @@ const CarDetail = () => {
 
         {/* TABS SECTION */}
         <div style={{ marginTop: '24px' }}>
-          {/* Tab bar */}
-          <div style={{
-            display: 'flex',
-            borderBottom: '2px solid #f0f0f0',
-            gap: '0',
-            overflowX: 'auto',
-            marginBottom: '24px'
-          }}>
-            {[
-              { id: 'specs', label: 'Specifications' },
-              ...(car.features && car.features.length ? [{ id: 'features', label: 'Features' }] : []),
-              ...(car.colors && car.colors.length ? [{ id: 'colors', label: 'Colors' }] : []),
-              ...(brandCars.length ? [{ id: 'variants', label: `More from ${car.brand}` }] : []),
-              { id: 'emi', label: 'EMI Calculator' }
-            ].map(tab => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                style={{
-                  padding: isMobile ? '10px 14px' : '12px 20px',
-                  fontSize: isMobile ? '13px' : '14px',
-                  fontWeight: '600',
-                  border: 'none',
-                  background: 'transparent',
-                  cursor: 'pointer',
-                  fontFamily: 'inherit',
-                  whiteSpace: 'nowrap',
-                  color: activeTab === tab.id ? '#e8531a' : '#6e6e73',
-                  borderBottom: '2px solid',
-                  borderColor: activeTab === tab.id ? '#e8531a' : 'transparent',
-                  marginBottom: activeTab === tab.id ? '-2px' : '0'
-                }}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Tab: Specifications — real DB data only */}
-          {activeTab === 'specs' && (
+          {/* Specifications section — real DB data only */}
+          {(
             <div style={{
               background: 'white',
               border: '1px solid #e5e5e5',
@@ -1628,8 +1589,8 @@ const CarDetail = () => {
             </div>
           )}
 
-          {/* Tab: Features */}
-          {activeTab === 'features' && (
+          {/* Features section */}
+          {(
             <div style={{
               background: 'white',
               border: '1px solid #e5e5e5',
@@ -1673,8 +1634,8 @@ const CarDetail = () => {
             </div>
           )}
 
-          {/* Tab: Colors */}
-          {activeTab === 'colors' && (
+          {/* Colors section */}
+          {(
             <div style={{
               background: 'white',
               border: '1px solid #e5e5e5',
@@ -1737,8 +1698,8 @@ const CarDetail = () => {
             </div>
           )}
 
-          {/* Tab: More from brand — real DB rows only */}
-          {activeTab === 'variants' && (
+          {/* More from brand section */}
+          {(
             <div style={{
               background: 'white',
               border: '1px solid #e5e5e5',
@@ -1792,25 +1753,23 @@ const CarDetail = () => {
             </div>
           )}
 
-          {/* Tab: EMI Calculator */}
-          {activeTab === 'emi' && (
+          {/* EMI Calculator section (was a tab) */}
+          {(
             <div style={{
               background: 'white',
               border: '1px solid #e5e5e5',
               borderRadius: '16px',
-              padding: '20px'
+              overflow: 'hidden',
+              marginTop: '24px'
             }}>
-              {isMobile ? (
-                <div style={{
-                  display: 'grid',
-                  gridTemplateColumns: '1fr',
-                  gap: '24px'
-                }}>
-                  <InlineEmiCalculator price={car.ex_showroom_price} carName={car.name} />
-                </div>
-              ) : (
+              <div style={{ padding: '16px 20px', borderBottom: '1px solid #f0f0f0' }}>
+                <h3 style={{ fontSize: '16px', fontWeight: '800', margin: 0 }}>
+                  EMI Calculator for {car.name}
+                </h3>
+              </div>
+              <div style={{ padding: '20px' }}>
                 <InlineEmiCalculator price={car.ex_showroom_price} carName={car.name} />
-              )}
+              </div>
             </div>
           )}
         </div>
