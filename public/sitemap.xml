@@ -46,6 +46,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.carkinne.com/body/pickup</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.carkinne.com/fuel/hybrid</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.carkinne.com/brand/kia</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -61,7 +71,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.carkinne.com/fuel/hybrid</loc>
+    <loc>https://www.carkinne.com/body/mpv</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.carkinne.com/brand/byd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -77,21 +92,6 @@
   </url>
   <url>
     <loc>https://www.carkinne.com/brand/nissan</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.carkinne.com/brand/byd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.carkinne.com/body/mpv</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.carkinne.com/body/pickup</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -355,6 +355,18 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://www.carkinne.com/cars/toyota-land-cruiser-prado</loc>
+    <lastmod>2026-03-01</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.carkinne.com/cars/toyota-corolla-cross-hybrid</loc>
+    <lastmod>2026-03-01</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://www.carkinne.com/cars/kia-sonet-htx-plus</loc>
     <lastmod>2026-02-27</lastmod>
     <priority>0.7</priority>
@@ -367,19 +379,13 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://www.carkinne.com/cars/toyota-land-cruiser-prado</loc>
-    <lastmod>2026-03-01</lastmod>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://www.carkinne.com/cars/toyota-fortuner-28-4wd</loc>
     <lastmod>2026-02-27</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://www.carkinne.com/cars/toyota-corolla-cross-hybrid</loc>
+    <loc>https://www.carkinne.com/cars/honda-wrv-vx-mt</loc>
     <lastmod>2026-03-01</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
@@ -391,7 +397,13 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://www.carkinne.com/cars/toyota-rush-g-at</loc>
+    <loc>https://www.carkinne.com/cars/honda-brv-v-cvt</loc>
+    <lastmod>2026-03-01</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.carkinne.com/cars/honda-hrv-rs-cvt</loc>
     <lastmod>2026-03-01</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
@@ -415,18 +427,6 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://www.carkinne.com/cars/suzuki-jimny-alpha-at</loc>
-    <lastmod>2026-03-01</lastmod>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.carkinne.com/cars/honda-brv-v-cvt</loc>
-    <lastmod>2026-03-01</lastmod>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://www.carkinne.com/cars/hyundai-santa-fe-22</loc>
     <lastmod>2026-03-01</lastmod>
     <priority>0.7</priority>
@@ -439,25 +439,7 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://www.carkinne.com/cars/toyota-vios-15-at</loc>
-    <lastmod>2026-03-01</lastmod>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.carkinne.com/cars/toyota-innova-crysta</loc>
-    <lastmod>2026-03-01</lastmod>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://www.carkinne.com/cars/kia-seltos-15-htx-at</loc>
-    <lastmod>2026-03-01</lastmod>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.carkinne.com/cars/mg-gloster-sharp-4wd</loc>
     <lastmod>2026-03-01</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
@@ -469,25 +451,13 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://www.carkinne.com/cars/toyota-vios-15-at</loc>
+    <lastmod>2026-03-01</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://www.carkinne.com/cars/kia-carnival-limousine</loc>
-    <lastmod>2026-03-01</lastmod>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.carkinne.com/cars/honda-wrv-vx-mt</loc>
-    <lastmod>2026-03-01</lastmod>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.carkinne.com/cars/suzuki-baleno-alpha-at</loc>
-    <lastmod>2026-03-01</lastmod>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.carkinne.com/cars/mg-comet-ev-luxury</loc>
     <lastmod>2026-03-01</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
@@ -499,7 +469,25 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://www.carkinne.com/cars/honda-hrv-rs-cvt</loc>
+    <loc>https://www.carkinne.com/cars/kia-sportage-20-awd</loc>
+    <lastmod>2026-03-01</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.carkinne.com/cars/suzuki-baleno-alpha-at</loc>
+    <lastmod>2026-03-01</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.carkinne.com/cars/mg-gloster-sharp-4wd</loc>
+    <lastmod>2026-03-01</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.carkinne.com/cars/mg-comet-ev-luxury</loc>
     <lastmod>2026-03-01</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
@@ -511,74 +499,26 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://www.carkinne.com/cars/toyota-innova-crysta</loc>
+    <lastmod>2026-03-01</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://www.carkinne.com/cars/toyota-rav4-hybrid</loc>
     <lastmod>2026-03-01</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://www.carkinne.com/cars/kia-sportage-20-awd</loc>
+    <loc>https://www.carkinne.com/cars/suzuki-jimny-alpha-at</loc>
     <lastmod>2026-03-01</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://www.carkinne.com/cars/tata-punch-creative-at</loc>
+    <loc>https://www.carkinne.com/cars/toyota-rush-g-at</loc>
     <lastmod>2026-03-01</lastmod>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.carkinne.com/cars/mahindra-xuv700-ax7</loc>
-    <lastmod>2026-03-01</lastmod>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.carkinne.com/cars/nissan-kicks-xv-premium</loc>
-    <lastmod>2026-03-01</lastmod>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.carkinne.com/cars/suzuki-grand-vitara-at</loc>
-    <lastmod>2026-03-01</lastmod>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.carkinne.com/cars/nissan-x-trail-e-power</loc>
-    <lastmod>2026-03-01</lastmod>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.carkinne.com/cars/hyundai-venue-sx-plus</loc>
-    <lastmod>2026-03-01</lastmod>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.carkinne.com/cars/mahindra-thar-lx-4wd-at</loc>
-    <lastmod>2026-03-01</lastmod>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.carkinne.com/cars/mahindra-scorpio-n-z8-l</loc>
-    <lastmod>2026-03-01</lastmod>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.carkinne.com/cars/tata-harrier-xza-plus</loc>
-    <lastmod>2026-03-01</lastmod>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.carkinne.com/cars/toyota-land-cruiser-300</loc>
-    <lastmod>2026-12-07</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
@@ -595,14 +535,50 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://www.carkinne.com/cars/byd-seal-excellence-awd</loc>
+    <lastmod>2026-03-01</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.carkinne.com/cars/mahindra-thar-lx-4wd-at</loc>
+    <lastmod>2026-03-01</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.carkinne.com/cars/suzuki-grand-vitara-at</loc>
+    <lastmod>2026-03-01</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.carkinne.com/cars/tata-punch-creative-at</loc>
+    <lastmod>2026-03-01</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://www.carkinne.com/cars/suzuki-ertiga-vxi-at</loc>
     <lastmod>2026-03-01</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://www.carkinne.com/cars/toyota-camry</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://www.carkinne.com/cars/mahindra-scorpio-n-z8-l</loc>
+    <lastmod>2026-03-01</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.carkinne.com/cars/nissan-kicks-xv-premium</loc>
+    <lastmod>2026-03-01</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.carkinne.com/cars/nissan-x-trail-e-power</loc>
+    <lastmod>2026-03-01</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
@@ -613,13 +589,13 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://www.carkinne.com/cars/toyota-land-cruiser-250</loc>
+    <loc>https://www.carkinne.com/cars/toyota-land-cruiser-300</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://www.carkinne.com/cars/byd-seal-excellence-awd</loc>
+    <loc>https://www.carkinne.com/cars/byd-atto-3-extended</loc>
     <lastmod>2026-03-01</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
@@ -631,14 +607,38 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://www.carkinne.com/cars/byd-atto-3-extended</loc>
+    <loc>https://www.carkinne.com/cars/tata-nexon-xza-plus</loc>
     <lastmod>2026-03-01</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://www.carkinne.com/cars/tata-nexon-xza-plus</loc>
+    <loc>https://www.carkinne.com/cars/tata-harrier-xza-plus</loc>
     <lastmod>2026-03-01</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.carkinne.com/cars/toyota-camry</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.carkinne.com/cars/hyundai-venue-sx-plus</loc>
+    <lastmod>2026-03-01</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.carkinne.com/cars/mahindra-xuv700-ax7</loc>
+    <lastmod>2026-03-01</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.carkinne.com/cars/toyota-land-cruiser-250</loc>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
@@ -1575,6 +1575,12 @@
   <url>
     <loc>https://www.carkinne.com/blog/best-suv-under-50-lakh-nepal-december-2026</loc>
     <lastmod>2026-12-08</lastmod>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.carkinne.com/blog/on-road-price-calculator-nepal</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>

@@ -6,6 +6,10 @@ import CarCard from '@/components/CarCard';
 import AdSlot from '@/components/AdSlot';
 import SEO from '@/components/SEO';
 
+// "No limit" sentinel for the price filter. Must be above the most expensive car
+// in the DB (Toyota Land Cruiser 250, Rs 3.22 crore) so premium cars are not hidden.
+const PRICE_CAP = 100000000;
+
 const IconSearch = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
     <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
@@ -62,7 +66,7 @@ const Cars = () => {
   const [filteredCars, setFilteredCars] = useState<any[]>([])
   const [searchQuery, setSearchQuery] = useState(searchFromUrl)
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
-  const [priceRange, setPriceRange] = useState<[number, number]>([0, 15000000])
+  const [priceRange, setPriceRange] = useState<[number, number]>([0, PRICE_CAP])
   const [selectedBrands, setSelectedBrands] = useState<string[]>([])
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
   const [selectedFuelTypes, setSelectedFuelTypes] = useState<string[]>([])
@@ -152,7 +156,7 @@ const Cars = () => {
     setSelectedBrands([])
     setSelectedCategories([])
     setSelectedFuelTypes([])
-    setPriceRange([0, 15000000])
+    setPriceRange([0, PRICE_CAP])
     setSearchQuery('')
   }
 
@@ -160,7 +164,7 @@ const Cars = () => {
     selectedBrands.length +
     selectedCategories.length +
     selectedFuelTypes.length +
-    (priceRange[0] > 0 || priceRange[1] < 15000000 ? 1 : 0)
+    (priceRange[0] > 0 || priceRange[1] < PRICE_CAP ? 1 : 0)
 
   const brands = Array.from(new Set(cars.map(c => c.brand))).filter(Boolean).sort()
   const categories = Array.from(new Set(cars.map(c => c.category || 'SUV'))).filter(Boolean).sort()
@@ -256,8 +260,8 @@ const Cars = () => {
           <input
             type="number"
             placeholder="Max"
-            value={priceRange[1] === 15000000 ? '' : priceRange[1]}
-            onChange={e => setPriceRange([priceRange[0], Number(e.target.value) || 15000000])}
+            value={priceRange[1] === PRICE_CAP ? '' : priceRange[1]}
+            onChange={e => setPriceRange([priceRange[0], Number(e.target.value) || PRICE_CAP])}
             style={{
               flex: 1,
               padding: '8px 10px',
@@ -280,7 +284,7 @@ const Cars = () => {
           marginTop: '6px',
         }}>
           <span>{formatNPR(priceRange[0])}</span>
-          <span>{priceRange[1] >= 15000000 ? 'No limit' : formatNPR(priceRange[1])}</span>
+          <span>{priceRange[1] >= PRICE_CAP ? 'No limit' : formatNPR(priceRange[1])}</span>
         </div>
       </div>
 
